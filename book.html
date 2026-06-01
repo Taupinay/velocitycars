@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent-a-Car Booking</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="booking-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/Logo.png" alt="Velocity Hire Cars Logo">
+        <span>Velocity Hire Cars</span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="fleet.html">Fleet</a>
+        <a href="book.html">Book</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section accent" id="booking">
+      <div class="container booking-intro">
+        <p class="eyebrow">Book a ride</p>
+        <h2>Reserve your car instantly</h2>
+        <p class="section-copy">Complete the form below, and we will confirm your hire details right away.</p>
+      </div>
+      <div class="container booking-grid booking-grid--wide-form">
+        <!-- cSpell:ignore dropoff -->
+        <form class="booking-form" id="booking-form">
+          <label>
+            Service option *
+            <select id="service-option" required>
+              <option value="">Choose an option</option>
+              <option value="pickup">I will pick up the hire car</option>
+              <option value="driver-dropoff">Driver will drop it off at the chosen location</option>
+            </select>
+          </label>
+          <label id="drop-off-location-field" class="hide-field">
+            Drop-off / Pick-up location *
+            <input type="text" id="drop-off-location" placeholder="City center, airport, station">
+          </label>
+          <div class="field-row">
+            <label>
+              Pick-up date *
+              <input type="date" id="pickup-date" required>
+            </label>
+            <label>
+              Return date *
+              <input type="date" id="return-date" required>
+            </label>
+          </div>
+          <label>
+            Select car *
+            <select id="selected-car" required>
+              <option value="">Choose a model</option>
+            </select>
+          </label>
+          <label>
+            Your name *
+            <input type="text" id="customer-name" placeholder="John Doe" required>
+          </label>
+          <label>
+            Phone number *
+            <input type="tel" id="customer-phone" placeholder="+675 7123 4567" required>
+          </label>
+          <label>
+            Email address *
+            <input type="email" id="customer-email" placeholder="name@example.com" required>
+            <span class="field-error" id="email-error" aria-live="polite"></span>
+          </label>
+          <div class="booking-form-actions">
+            <span class="booking-total" id="booking-total">Total: PGK 0</span>
+            <button class="button primary" type="submit">Confirm Booking</button>
+          </div>
+        </form>
+        <div class="booking-preview">
+          <div class="route-map-panel">
+            <div class="route-map-header">
+              <h3>Live route preview</h3>
+              <p id="map-status">Choose pickup and drop-off locations to update the map.</p>
+            </div>
+            <div class="route-map-frame">
+              <iframe
+                id="route-map"
+                src="https://www.google.com/maps?q=Port+Moresby&output=embed"
+                loading="lazy"
+                title="Live route preview"
+                referrerpolicy="no-referrer"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="confirmation-modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" aria-label="Close booking details">×</button>
+      <h2>Booking submitted</h2>
+      <p id="confirmation-text"></p>
+      <button class="button secondary" id="modal-ok">Okay</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Rent-a-Car. Built for fast and reliable hire bookings.</p>
+    </div>
+  </footer>
+
+  
+  <script src="script.js"></script>
+</body>
+</html>
